@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Servicio Web - Registro e Inicio de Sesión</title>
+
+<style>
+
+/* ============================
+   ESTILOS GENERALES
+   ============================ */
+
+body {
+    font-family: Arial;
+    background-color: #f4f6f9;
+    text-align: center;
+}
+
+.container {
+    background: white;
+    width: 350px;
+    margin: 40px auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px gray;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 5px;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+.mensaje {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+</style>
+
+</head>
+<body>
+
+<h1>Servicio Web Simulado</h1>
+
+<!-- ============================
+     REGISTRO
+     ============================ -->
+
+<div class="container">
+
+<h2>Registro</h2>
+
+<input type="text" id="regUsuario" placeholder="Usuario">
+
+<input type="password" id="regPassword" placeholder="Contraseña">
+
+<br>
+
+<button onclick="registrar()">Registrar</button>
+
+<p id="mensajeRegistro" class="mensaje"></p>
+
+</div>
+
+<!-- ============================
+     LOGIN
+     ============================ -->
+
+<div class="container">
+
+<h2>Inicio de Sesión</h2>
+
+<input type="text" id="loginUsuario" placeholder="Usuario">
+
+<input type="password" id="loginPassword" placeholder="Contraseña">
+
+<br>
+
+<button onclick="iniciarSesion()">Iniciar Sesión</button>
+
+<p id="mensajeLogin" class="mensaje"></p>
+
+</div>
+
+<script>
+
+/* =====================================
+   SERVICIO WEB SIMULADO - BASE DE DATOS
+   ===================================== */
+
+// Obtener usuarios guardados o crear lista vacía
+function obtenerUsuarios() {
+
+    return JSON.parse(localStorage.getItem("usuarios")) || [];
+
+}
+
+// Guardar usuarios
+function guardarUsuarios(lista) {
+
+    localStorage.setItem("usuarios", JSON.stringify(lista));
+
+}
+
+/* =====================================
+   SERVICIO WEB - REGISTRO
+   ===================================== */
+
+function registrar() {
+
+    // Obtener valores
+    let usuario = document.getElementById("regUsuario").value.trim();
+    let password = document.getElementById("regPassword").value.trim();
+
+    let mensaje = document.getElementById("mensajeRegistro");
+
+    // Validación
+    if (usuario === "" || password === "") {
+
+        mensaje.style.color = "red";
+        mensaje.innerText = "Error: todos los campos son obligatorios";
+
+        return;
+    }
+
+    let usuarios = obtenerUsuarios();
+
+    // Verificar si ya existe
+    let existe = usuarios.find(u => u.usuario === usuario);
+
+    if (existe) {
+
+        mensaje.style.color = "red";
+        mensaje.innerText = "Error: el usuario ya existe";
+
+        return;
+    }
+
+    // Registrar usuario
+    usuarios.push({
+
+        usuario: usuario,
+        password: password
+
+    });
+
+    guardarUsuarios(usuarios);
+
+    mensaje.style.color = "green";
+    mensaje.innerText = "Usuario registrado correctamente";
+
+}
+
+/* =====================================
+   SERVICIO WEB - LOGIN
+   ===================================== */
+
+function iniciarSesion() {
+
+    let usuario = document.getElementById("loginUsuario").value.trim();
+    let password = document.getElementById("loginPassword").value.trim();
+
+    let mensaje = document.getElementById("mensajeLogin");
+
+    let usuarios = obtenerUsuarios();
+
+    // Buscar usuario
+    let encontrado = usuarios.find(u =>
+        u.usuario === usuario &&
+        u.password === password
+    );
+
+    if (encontrado) {
+
+        mensaje.style.color = "green";
+        mensaje.innerText = "Autenticación satisfactoria";
+
+    }
+    else {
+
+        mensaje.style.color = "red";
+        mensaje.innerText = "Error en la autenticación";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
